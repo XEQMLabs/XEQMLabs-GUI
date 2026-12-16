@@ -163,7 +163,11 @@ jobs:
 
           mkdir -p core-extract
           if [ "${{ matrix.core_archive }}" = "zip" ]; then
-            unzip -q "$ARCHIVE" -d core-extract
+            if command -v unzip >/dev/null 2>&1; then
+              unzip -q "$ARCHIVE" -d core-extract
+            else
+              powershell -NoProfile -Command "Expand-Archive -LiteralPath '$ARCHIVE' -DestinationPath 'core-extract'"
+            fi
           else
             tar -xzf "$ARCHIVE" -C core-extract
           fi
