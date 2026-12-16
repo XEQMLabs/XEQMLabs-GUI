@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       core_release:
-        description: "Core release tag to bundle (default: core-v1.1.4)"
+        description: "Core release tag to bundle (default: core-v1.1.5)"
         required: false
         type: string
         default: ""
@@ -117,7 +117,7 @@ jobs:
           set -euo pipefail
           TAG="${{ inputs.core_release }}"
           if [ -z "$TAG" ]; then
-            TAG="core-v1.1.4"  # pinned: November reliability release; override via workflow_dispatch core_release input
+            TAG="core-v1.1.5"  # pinned: December reliability release; override via workflow_dispatch core_release input
           fi
           echo "Resolved core release tag: $TAG"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
@@ -407,10 +407,9 @@ jobs:
 
             ## What's new
 
-            Bundles **XEQM core v1.1.4 "Ragnarok"**, a reliability release. No hard fork.
+            Bundles **XEQM core v1.1.5 "Ragnarok"**, a reliability release. No hard fork.
 
-            - The bundled daemon on Linux and macOS now uses the jemalloc allocator, which keeps its memory use steadier over long sessions.
-            - The bundled daemon no longer keeps CPU cores busy while its database file grows.
+            - The bundled daemon and wallet are updated to core v1.1.5, which carries service node reliability fixes and a repair to the wallet's proof checks.
             - No changes to the wallet interface.
 
             ## Downloads
